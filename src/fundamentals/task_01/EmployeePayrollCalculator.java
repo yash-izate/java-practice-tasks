@@ -99,7 +99,7 @@
  * 8. Do not use external libraries or frameworks.
  * ============================================================
  */
-package tasks;
+package fundamentals.task_01;
 
 import java.util.Scanner;
 
