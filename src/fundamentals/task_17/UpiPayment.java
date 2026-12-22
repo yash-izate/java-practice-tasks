@@ -1,6 +1,7 @@
 package fundamentals.task_17;
 
-public class UpiPayment implements Payment, Refundable{
+public class UpiPayment implements Payment, Refundable {
+
     private String upiId;
     private String accountHolderName;
 
@@ -11,17 +12,36 @@ public class UpiPayment implements Payment, Refundable{
 
     @Override
     public boolean processPayment(double amount) {
-        if (amount <= 0) {
-            System.out.println("Enter valid amount!");
+
+        if (!isValidAmount(amount)) {
+            System.out.println("Invalid payment amount.");
             return false;
         }
-        displayPaymentStatus();
+
+        System.out.println("\nUPI Payment Successful");
+        System.out.println("Account Holder: " + accountHolderName);
+        System.out.println("UPI ID: " + upiId);
+        System.out.println("Amount Paid: ₹" + amount);
+
         return true;
     }
 
     @Override
     public boolean processRefund(double amount) {
-        System.out.println("Processing Refund!");
-        return false;
+
+        if (!isValidAmount(amount)) {
+            System.out.println("Invalid refund amount.");
+            return false;
+        }
+
+        System.out.println("\nUPI Refund Successful");
+        System.out.println("Account Holder: " + accountHolderName);
+        System.out.println("Refund Amount: ₹" + amount);
+
+        return true;
+    }
+
+    private boolean isValidAmount(double amount) {
+        return Double.isFinite(amount) && amount > 0;
     }
 }
