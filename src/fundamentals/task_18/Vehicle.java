@@ -27,6 +27,10 @@ public abstract class Vehicle {
         this.dailyRentalPrice = dailyRentalPrice;
     }
 
+    public int getVehicleId() {
+        return vehicleId;
+    }
+
     public double getDailyRentalPrice() {
         return dailyRentalPrice;
     }

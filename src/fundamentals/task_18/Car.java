@@ -21,7 +21,7 @@ public class Car extends Vehicle {
 
     @Override
     public String displayVehicle() {
-        return super.displayVehicle() + "Seating Capacity: " + seatingCapacity + "\n" + "Driver Chargers Per Day For "
-                + "Car: " + driverChargesPerDay;
+        return super.displayVehicle() + "Seating Capacity: " + seatingCapacity + "\n" + "Driver Chargers Per Day For Car: "
+                + driverChargesPerDay + "\n";
     }
 }
