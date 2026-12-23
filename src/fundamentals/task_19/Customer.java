@@ -28,7 +28,7 @@ public class Customer {
 
     public void setCustomerName(String customerName) {
         if (customerName == null || customerName.isBlank()) {
-            throw new IllegalArgumentException("Enter Valid Name!");
+            throw new IllegalArgumentException("Enter Valid Customer Name!");
         }
         this.customerName = customerName;
     }
@@ -38,7 +38,7 @@ public class Customer {
     }
 
     public void setContactNumber(String contactNumber) {
-        if (contactNumber == null || contactNumber.isBlank()) {
+        if (contactNumber == null || !contactNumber.matches("[0-9]{10}")) {
             throw new IllegalArgumentException("Enter Valid Contact Number!");
         }
         this.contactNumber = contactNumber;
@@ -47,5 +47,4 @@ public class Customer {
     public String displayCustomer() {
         return "Customer Id: " + customerId + "\n" + "Customer Name: " + customerName + "\n" + "Contact Number: " + contactNumber + "\n";
     }
-
 }

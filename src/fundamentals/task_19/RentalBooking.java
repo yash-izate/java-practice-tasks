@@ -3,14 +3,18 @@ package fundamentals.task_19;
 import fundamentals.task_18.Vehicle;
 
 public class RentalBooking {
+
     private int bookingId;
     private Customer customer;
     private Vehicle vehicle;
     private int rentalDurationInDays;
     private boolean bookingStatus;
 
-    public RentalBooking(int bookingId, Customer customer, Vehicle vehicle, int rentalDurationInDays,
-                         boolean bookingStatus) {
+    private static final double DISCOUNT_RATE = 0.10;
+
+    public RentalBooking(int bookingId, Customer customer, Vehicle vehicle,
+                         int rentalDurationInDays, boolean bookingStatus) {
+
         setBookingId(bookingId);
         setCustomer(customer);
         setVehicle(vehicle);
@@ -24,7 +28,7 @@ public class RentalBooking {
 
     public void setBookingId(int bookingId) {
         if (bookingId <= 0) {
-            throw new IllegalArgumentException("Enter valid booking Id!");
+            throw new IllegalArgumentException("Enter valid booking ID!");
         }
         this.bookingId = bookingId;
     }
@@ -70,19 +74,56 @@ public class RentalBooking {
         this.bookingStatus = bookingStatus;
     }
 
-    double vehicle() {
-        Vehicle Vehicle = null;
-        double rentalCost = vehicle.calculateRentalCost(rentalDurationInDays);
-        if (rentalDurationInDays >= 7) {
-            return rentalCost - (rentalCost * 0.10);
+    // Calculate rental amount before discount
+    public double calculateOriginalRentalCost() {
+
+        if (!bookingStatus) {
+            return 0;
         }
-        return rentalCost;
+
+        return vehicle.calculateRentalCost(rentalDurationInDays);
     }
 
+    // Calculate discount amount
+    public double calculateDiscount() {
+
+        double originalCost = calculateOriginalRentalCost();
+
+        if (rentalDurationInDays >= 7) {
+            return originalCost * DISCOUNT_RATE;
+        }
+
+        return 0;
+    }
+
+    // Calculate final rental amount
+    public double calculateFinalRentalCost() {
+
+        return calculateOriginalRentalCost() - calculateDiscount();
+    }
+
+    // Generate booking invoice
     public String displayBookingInvoice() {
-        return "\n================== INVOICE ==================\n" + "Booking Id: " + bookingId + "\n" + "Rental " +
-                "Duration In Days: " + rentalDurationInDays + "\n" + "Booking Status: " + (bookingStatus? "Successful" : "Unsuccessful") + "\n" +
-                "-------------- Customer Details --------------" + "\n" + customer.displayCustomer() +
-                "-------------- Vehicle Details ---------------" + "\n" + vehicle.displayVehicle();
+
+        double originalCost = calculateOriginalRentalCost();
+        double discount = calculateDiscount();
+        double finalCost = calculateFinalRentalCost();
+
+        return "\n================== RENTAL INVOICE ==================\n"
+                + "Booking ID: " + bookingId + "\n"
+                + "Booking Status: " + (bookingStatus ? "Successful" : "Unsuccessful") + "\n"
+                + "Rental Duration: " + rentalDurationInDays + " days\n"
+
+                + "\n-------------- CUSTOMER DETAILS --------------\n"
+                + customer.displayCustomer()
+
+                + "\n-------------- VEHICLE DETAILS --------------\n"
+                + vehicle.displayVehicle()
+
+                + "\n-------------- BILLING DETAILS --------------\n"
+                + "Original Rental Cost: ₹" + originalCost + "\n"
+                + "Discount Amount: ₹" + discount + "\n"
+                + "Final Rental Cost: ₹" + finalCost + "\n"
+                + "====================================================\n";
     }
 }
