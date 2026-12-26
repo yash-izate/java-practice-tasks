@@ -1,0 +1,25 @@
+=============== FEEDBACK RECORDS ===============
+
+-------------------------------
+Feedback Id: 101
+Customer Name: yash
+Feedback Message: nice
+Rating: 4
+---------------------------------
+
+
+-------------------------------
+Feedback Id: 102
+Customer Name: rahul
+Feedback Message: good
+Rating: 2
+---------------------------------
+
+
+-------------------------------
+Feedback Id: 103
+Customer Name: pravin
+Feedback Message: check
+Rating: 1
+---------------------------------
+
