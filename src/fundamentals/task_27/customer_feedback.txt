@@ -1,0 +1,22 @@
+CUSTOMER FEEDBACK RECORDS
+--------------------------------
+Feedback ID: 101
+Customer Name: yash
+Feedback Message: good
+Rating: 3
+--------------------------------
+
+--------------------------------
+Feedback ID: 102
+Customer Name: sharwari
+Feedback Message: outstanding
+Rating: 5
+--------------------------------
+
+--------------------------------
+Feedback ID: 103
+Customer Name: kaushal
+Feedback Message: nice
+Rating: 1
+--------------------------------
+
