@@ -40,6 +40,9 @@ public class FeedbackManagementSystem {
         writeFeedbackToFile(feedbacks);
 
         readFeedbackFromFile();
+
+        // calculate average rating by using data from file
+        calculateAverageRatingFromFile();
     }
 
     private static CustomerFeedback[] collectFeedback(
@@ -113,6 +116,48 @@ public class FeedbackManagementSystem {
 
         } catch (IOException e) {
             System.out.println("File reading error: " + e.getMessage());
+        }
+    }
+
+    private static void calculateAverageRatingFromFile() {
+
+        int totalRating = 0;
+        int ratingCount = 0;
+
+        try (BufferedReader reader =
+                     new BufferedReader(new FileReader(FILE_PATH))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                if (line.startsWith("Rating:")) {
+
+                    int rating = Integer.parseInt(
+                            line.substring("Rating:".length()).trim()
+                    );
+
+                    totalRating += rating;
+                    ratingCount++;
+                }
+            }
+
+            if (ratingCount > 0) {
+
+                double averageRating =
+                        (double) totalRating / ratingCount;
+
+                System.out.printf(
+                        "%nAverage Customer Rating: %.2f/5%n",
+                        averageRating
+                );
+
+            } else {
+                System.out.println("No valid ratings found.");
+            }
+
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Error calculating average: " + e.getMessage());
         }
     }
 }
