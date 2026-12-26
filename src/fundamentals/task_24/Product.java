@@ -1,6 +1,5 @@
 package fundamentals.task_24;
 
-
 /*
  * TASK 01: PRODUCT INVENTORY MANAGEMENT SYSTEM
  *
