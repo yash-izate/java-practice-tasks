@@ -1,0 +1,15 @@
+============ Student Records ============
+Student Id: 1001
+Student Name: yash
+Subject Name: math
+Marks Obtained (out of 1000.000000): 678.00
+Percentage: 67.80
+Result: Pass
+
+Student Id: 1002
+Student Name: ganesh
+Subject Name: sanskrit
+Marks Obtained (out of 1000.000000): 997.00
+Percentage: 99.70
+Result: Pass
+
