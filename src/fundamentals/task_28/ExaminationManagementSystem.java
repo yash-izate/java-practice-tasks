@@ -35,25 +35,26 @@ public class ExaminationManagementSystem {
 
         for (int i = 0; i < noOfRecords; i++) {
 
+            System.out.println("\nStudent Record " + (i + 1));
+
+            System.out.print("Enter Student Id: ");
+            int studentId = sc.nextInt();
+            sc.nextLine();
+            System.out.print("Enter Student Name: ");
+            String studentName = sc.nextLine();
+            System.out.print("Enter Subject Name: ");
+            String subjectName = sc.nextLine();
+            System.out.print("Enter Marks Obtained: ");
+            double marks = sc.nextDouble();
+            System.out.print("Enter Total Marks: ");
+            double maximumMarks = sc.nextDouble();
+            sc.close();
+
             try {
-                System.out.println("\nStudent Record " + (i + 1));
-
-                System.out.print("Enter Student Id: ");
-                int studentId = sc.nextInt();
-                sc.nextLine();
-                System.out.print("Enter Student Name: ");
-                String studentName = sc.nextLine();
-                System.out.print("Enter Subject Name: ");
-                String subjectName = sc.nextLine();
-                System.out.print("Enter Marks Obtained: ");
-                double marks = sc.nextDouble();
-                System.out.print("Enter Total Marks: ");
-                double maximumMarks = sc.nextDouble();
-
                 studentResults[i] = new StudentResult(studentId, studentName, subjectName, maximumMarks, marks);
-
             } catch (IllegalArgumentException e) {
-                throw new RuntimeException(e);
+                System.out.println("Invalid record: " + e.getMessage());
+                i--;
             }
         }
         return studentResults;
@@ -75,12 +76,13 @@ public class ExaminationManagementSystem {
             System.out.println("File Written Successfully!");
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Unable to process student records.");
+            System.out.println("Reason: " + e.getMessage());
         }
     }
 
     public static void readStudentRecords() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))){
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
 
             System.out.println("Reading Student Records.........!");
             String line;
@@ -91,7 +93,8 @@ public class ExaminationManagementSystem {
 
             System.out.println("File Reading Successfully!");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Unable to process student records.");
+            System.out.println("Reason: " + e.getMessage());
         }
     }
 }
