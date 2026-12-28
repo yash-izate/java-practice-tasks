@@ -7,7 +7,7 @@ public class ExaminationManagementSystem {
 
     public static final String FILE_PATH = "src/fundamentals/task_28/student_results.txt";
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Number of student records: ");
@@ -26,6 +26,9 @@ public class ExaminationManagementSystem {
 
         // read records from file
         readStudentRecords();
+
+        // calculate avg percentage
+        calculateAveragePercentage();
 
     }
 
@@ -95,6 +98,34 @@ public class ExaminationManagementSystem {
         } catch (IOException e) {
             System.out.println("Unable to process student records.");
             System.out.println("Reason: " + e.getMessage());
+        }
+    }
+
+    public static void calculateAveragePercentage() throws FileNotFoundException {
+        double totalPercentage = 0;
+        int percentageCount = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith("Percentage: ")) {
+                    double percentage = Double.parseDouble(line.substring("Percentage: ".length()).trim());
+                    totalPercentage += percentage;
+                    percentageCount++;
+                }
+            }
+
+            if (percentageCount > 0) {
+                double averagePercentage = totalPercentage / percentageCount;
+                System.out.printf("%nAverage Student Percentage: %.2f%n", averagePercentage);
+            } else {
+                System.out.println("No valid percentages found.");
+            }
+
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Error calculating average: " + e.getMessage());
         }
     }
 }

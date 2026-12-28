@@ -5,8 +5,7 @@ import java.util.Scanner;
 
 public class FeedbackManagementSystem {
 
-    private static final String FILE_PATH =
-            "src/fundamentals/task_27/customer_feedback.txt";
+    private static final String FILE_PATH = "src/fundamentals/task_27/customer_feedback.txt";
 
     public static void main(String[] args) {
 
@@ -29,8 +28,7 @@ public class FeedbackManagementSystem {
             return;
         }
 
-        CustomerFeedback[] feedbacks =
-                collectFeedback(sc, numberOfRecords);
+        CustomerFeedback[] feedbacks = collectFeedback(sc, numberOfRecords);
 
         if (feedbacks == null) {
             System.out.println("Feedback collection unsuccessful.");
@@ -45,11 +43,9 @@ public class FeedbackManagementSystem {
         calculateAverageRatingFromFile();
     }
 
-    private static CustomerFeedback[] collectFeedback(
-            Scanner sc, int numberOfRecords) {
+    private static CustomerFeedback[] collectFeedback(Scanner sc, int numberOfRecords) {
 
-        CustomerFeedback[] feedbacks =
-                new CustomerFeedback[numberOfRecords];
+        CustomerFeedback[] feedbacks = new CustomerFeedback[numberOfRecords];
 
         for (int i = 0; i < feedbacks.length; i++) {
 
@@ -68,8 +64,7 @@ public class FeedbackManagementSystem {
                 System.out.print("Rating (1-5): ");
                 int rating = Integer.parseInt(sc.nextLine());
 
-                feedbacks[i] =
-                        new CustomerFeedback(id, name, message, rating);
+                feedbacks[i] = new CustomerFeedback(id, name, message, rating);
 
             } catch (IllegalArgumentException e) {
                 System.out.println("Invalid feedback: " + e.getMessage());
@@ -80,11 +75,9 @@ public class FeedbackManagementSystem {
         return feedbacks;
     }
 
-    private static void writeFeedbackToFile(
-            CustomerFeedback[] feedbacks) {
+    private static void writeFeedbackToFile(CustomerFeedback[] feedbacks) {
 
-        try (BufferedWriter writer =
-                     new BufferedWriter(new FileWriter(FILE_PATH))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_PATH))) {
 
             writer.write("CUSTOMER FEEDBACK RECORDS");
             writer.newLine();
@@ -105,8 +98,7 @@ public class FeedbackManagementSystem {
 
         System.out.println("\n========== SAVED FEEDBACK ==========");
 
-        try (BufferedReader reader =
-                     new BufferedReader(new FileReader(FILE_PATH))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
 
             String line;
 
@@ -124,8 +116,7 @@ public class FeedbackManagementSystem {
         int totalRating = 0;
         int ratingCount = 0;
 
-        try (BufferedReader reader =
-                     new BufferedReader(new FileReader(FILE_PATH))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
 
             String line;
 
@@ -133,9 +124,7 @@ public class FeedbackManagementSystem {
 
                 if (line.startsWith("Rating:")) {
 
-                    int rating = Integer.parseInt(
-                            line.substring("Rating:".length()).trim()
-                    );
+                    int rating = Integer.parseInt(line.substring("Rating:".length()).trim());
 
                     totalRating += rating;
                     ratingCount++;
@@ -144,13 +133,9 @@ public class FeedbackManagementSystem {
 
             if (ratingCount > 0) {
 
-                double averageRating =
-                        (double) totalRating / ratingCount;
+                double averageRating = (double) totalRating / ratingCount;
 
-                System.out.printf(
-                        "%nAverage Customer Rating: %.2f/5%n",
-                        averageRating
-                );
+                System.out.printf("%nAverage Customer Rating: %.2f/5%n", averageRating);
 
             } else {
                 System.out.println("No valid ratings found.");
