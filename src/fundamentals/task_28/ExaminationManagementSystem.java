@@ -37,7 +37,7 @@ public class ExaminationManagementSystem {
         countPassFail();
 
         // combined function
-        recordAnalysis();
+        calculateStudentStatistics();
 
         sc.close();
     }
@@ -167,7 +167,7 @@ public class ExaminationManagementSystem {
         }
     }
 
-    public static void recordAnalysis() {
+    public static void calculateStudentStatistics() {
         try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
 
             String line;
