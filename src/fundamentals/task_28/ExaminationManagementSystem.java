@@ -151,8 +151,11 @@ public class ExaminationManagementSystem {
 
                     if (result.equals("Pass")) {
                         pass++;
-                    } else {
+                    } else if (result.equals("Fail")){
                         fail++;
+                    } else {
+                        System.out.println("Result: Invalid");
+                        return;
                     }
                 }
             }
