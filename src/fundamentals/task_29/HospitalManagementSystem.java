@@ -24,6 +24,9 @@ public class HospitalManagementSystem {
         // Display registered patients
         displayPatients(patients);
 
+        // patient report generation
+        generatePatientReports(patients);
+
         sc.close();
     }
 
@@ -131,4 +134,31 @@ public class HospitalManagementSystem {
             System.out.println("------------------------------------------");
         }
     }
+
+    // patient report generator
+    public static PatientReport[] generatePatientReports(Patient[] patients) {
+
+        PatientReport[] patientReports = new PatientReport[patients.length];
+        ArrayList<Integer> reportIds = new ArrayList<>();
+
+        for (int i = 0; i < patients.length; i++) {
+            int reportId = 1000 + i;
+
+            String reportType;
+            if (patients[i] instanceof InPatient) {
+                reportType = "InPatient";
+            } else {
+                reportType = "OutPatient";
+            }
+
+           patientReports[i] = new PatientReport(reportId, patients[i].getPatientId(),patients[i].getPatientName(), reportType, patients[i].calculateMedicalCharges());
+
+        }
+
+        for (PatientReport patientReport : patientReports) {
+            System.out.println(patientReport.displayReport());
+        }
+        return patientReports;
+    }
+
 }
