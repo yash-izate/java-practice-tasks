@@ -1,87 +1,134 @@
 package fundamentals.task_29;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class HospitalManagementSystem {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Welcome to Hospital Management System!");
         System.out.print("How many patients need registration? : ");
+
         int numberOfPatients = sc.nextInt();
 
         if (numberOfPatients <= 0) {
             throw new IllegalArgumentException("Enter valid number of patients!");
         }
 
-        // patient array
+        // Collect patient records
         Patient[] patients = collectPatientRecords(sc, numberOfPatients);
 
-        // display patients
+        // Display registered patients
         displayPatients(patients);
 
-
+        sc.close();
     }
 
     public static Patient[] collectPatientRecords(Scanner sc, int numberOfPatients) {
+
         Patient[] patients = new Patient[numberOfPatients];
 
+        // Store registered patient IDs
+        ArrayList<Integer> patientIds = new ArrayList<>();
+
         for (int i = 0; i < numberOfPatients; i++) {
-            System.out.print("Enter patient id: ");
-            int patientId = sc.nextInt();
+
+            System.out.println("\nRegistration for Patient " + (i + 1));
+
+            // Patient ID validation
+            int patientId;
+
+            while (true) {
+                System.out.print("Enter patient ID: ");
+                patientId = sc.nextInt();
+
+                if (patientId <= 0) {
+                    System.out.println("Patient ID must be positive.");
+                } else if (patientIds.contains(patientId)) {
+                    System.out.println("Patient ID already exists. Enter another ID.");
+                } else {
+                    patientIds.add(patientId);
+                    break;
+                }
+            }
+
             sc.nextLine();
+
+            // Common patient details
             System.out.print("Enter patient name: ");
             String patientName = sc.nextLine();
+
             System.out.print("Enter patient age: ");
             int age = sc.nextInt();
             sc.nextLine();
+
             System.out.print("Enter patient gender: ");
             String gender = sc.nextLine();
+
             System.out.print("Enter contact number: ");
             String contactNumber = sc.nextLine();
 
-            System.out.print("Enter weather the patient is (in or out): ");
-            String patientType = sc.nextLine().trim();
+            // Patient type selection
+            String patientType;
 
-            if (patientType == null || patientType.isBlank()) {
-                throw new IllegalArgumentException("Please Provide Patient Type!");
-            } else if (!patientType.equalsIgnoreCase("In") && !patientType.equalsIgnoreCase("Out")) {
-                throw new IllegalArgumentException("Enter valid patient type!");
-            } else if (patientType.equalsIgnoreCase("in")) {
+            while (true) {
+                System.out.print("Is the patient InPatient or OutPatient (In/Out)? ");
+                patientType = sc.nextLine().trim();
+
+                if (patientType.equalsIgnoreCase("In") || patientType.equalsIgnoreCase("Out")) {
+                    break;
+                }
+
+                System.out.println("Invalid patient type. Enter In or Out.");
+            }
+
+            // Create InPatient object
+            if (patientType.equalsIgnoreCase("In")) {
+
                 System.out.print("Enter number of days patient was admitted: ");
                 int numberOfDays = sc.nextInt();
-                sc.nextLine();
-                System.out.print("Room charges per day: ");
+
+                System.out.print("Enter room charges per day: ");
                 double roomChargesPerDay = sc.nextDouble();
+
                 System.out.print("Enter medicine charges: ");
                 double medicineCharges = sc.nextDouble();
 
-                // inpatient call
                 patients[i] = new InPatient(patientId, patientName, age, gender, contactNumber, numberOfDays,
                         roomChargesPerDay, medicineCharges);
-            } else if (patientType.equalsIgnoreCase("Out")) {
-                System.out.print("Enter consultation fee: ");
-                double consultationFee = sc.nextDouble();
-                System.out.print("Enter medicine charges: ");
-                double medicineCharges = sc.nextDouble();
-                sc.nextLine();
-
-                // outpatient call
-                patients[i] = new OutPatient(patientId, patientName, age, gender, contactNumber, consultationFee,
-                        medicineCharges);
 
             }
 
-            System.out.println();
+            // Create OutPatient object
+            else {
 
+                System.out.print("Enter consultation fee: ");
+                double consultationFee = sc.nextDouble();
+
+                System.out.print("Enter medicine charges: ");
+                double medicineCharges = sc.nextDouble();
+
+                patients[i] = new OutPatient(patientId, patientName, age, gender, contactNumber, consultationFee,
+                        medicineCharges);
+            }
+
+            sc.nextLine();
         }
 
         return patients;
     }
 
+    // Display all registered patients using runtime polymorphism
     public static void displayPatients(Patient[] patients) {
+
+        System.out.println("\n========== REGISTERED PATIENTS ==========");
+
         for (Patient patient : patients) {
             System.out.println(patient.displayPatientInfo());
+            System.out.println("------------------------------------------");
         }
     }
 }
