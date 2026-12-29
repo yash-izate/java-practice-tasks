@@ -1,25 +1,29 @@
 package fundamentals.task_29;
 
 public abstract class Patient {
-    //    instance variable
+
+    // Instance variables
     private int patientId;
     private String patientName;
     private int age;
     private String gender;
     private String contactNumber;
 
-    //    final constant
+    // Static final constant
     private static final String HOSPITAL_NAME = "Tulio International Hospital";
 
-    //    static variable
+    // Static variable
     private static int patientCount;
 
+    // Parameterized constructor
     public Patient(int patientId, String patientName, int age, String gender, String contactNumber) {
+
         setPatientId(patientId);
         setPatientName(patientName);
         setAge(age);
         setGender(gender);
         setContactNumber(contactNumber);
+
         patientCount++;
     }
 
@@ -29,7 +33,7 @@ public abstract class Patient {
 
     public void setPatientId(int patientId) {
         if (patientId <= 0) {
-            throw new IllegalArgumentException("Enter valid patient Id!");
+            throw new IllegalArgumentException("Enter valid patient ID!");
         }
         this.patientId = patientId;
     }
@@ -42,7 +46,7 @@ public abstract class Patient {
         if (patientName == null || patientName.isBlank()) {
             throw new IllegalArgumentException("Enter valid patient name!");
         }
-        this.patientName = patientName;
+        this.patientName = patientName.trim();
     }
 
     public int getAge() {
@@ -62,10 +66,16 @@ public abstract class Patient {
 
     public void setGender(String gender) {
         if (gender == null || gender.isBlank()) {
-            throw new NullPointerException("Enter gender!");
-        } else if (!gender.equalsIgnoreCase("Male") && !gender.equalsIgnoreCase("Female") && !gender.equalsIgnoreCase("Others")) {
+            throw new IllegalArgumentException("Enter gender!");
+        }
+
+        gender = gender.trim();
+
+        if (!gender.equalsIgnoreCase("Male") && !gender.equalsIgnoreCase("Female") && !gender.equalsIgnoreCase(
+                "Others")) {
             throw new IllegalArgumentException("Enter valid gender!");
         }
+
         this.gender = gender;
     }
 
@@ -74,9 +84,16 @@ public abstract class Patient {
     }
 
     public void setContactNumber(String contactNumber) {
-        if (contactNumber == null || contactNumber.isBlank() || (contactNumber.trim().length() != 10)) {
+        if (contactNumber == null) {
             throw new IllegalArgumentException("Enter valid contact number!");
         }
+
+        contactNumber = contactNumber.trim();
+
+        if (!contactNumber.matches("[0-9]{10}")) {
+            throw new IllegalArgumentException("Contact number must contain exactly 10 digits!");
+        }
+
         this.contactNumber = contactNumber;
     }
 
@@ -84,20 +101,22 @@ public abstract class Patient {
         return patientCount;
     }
 
-    public String getHospitalName() {
+    public static String getHospitalName() {
         return HOSPITAL_NAME;
     }
 
+    // Abstract method
     public abstract double calculateMedicalCharges();
 
+    // Common patient information
     public String displayPatientInfo() {
         return """
-                Patient Id: %d
+                Hospital Name: %s
+                Patient ID: %d
                 Patient Name: %s
                 Patient Age: %d
                 Gender: %s
                 Contact Number: %s
-                """.formatted(patientId, patientName, age, gender,contactNumber.trim());
+                """.formatted(HOSPITAL_NAME, patientId, patientName, age, gender, contactNumber);
     }
-
 }
