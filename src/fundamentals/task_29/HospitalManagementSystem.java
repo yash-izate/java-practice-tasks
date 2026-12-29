@@ -138,7 +138,7 @@ public class HospitalManagementSystem {
     // patient report generator
 
     // Patient report generator
-    public static PatientReport[] generatePatientReports(Patient[] patients) {
+    public static void generatePatientReports(Patient[] patients) {
 
         PatientReport[] patientReports = new PatientReport[patients.length];
 
@@ -169,8 +169,6 @@ public class HospitalManagementSystem {
             System.out.println(patientReport.displayReport());
         }
 
-        return patientReports;
     }
-
 
 }
