@@ -1,11 +1,12 @@
 package fundamentals.task_29;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class HospitalManagementSystem {
 
-    public static final String  FILE_PATH = "src/task_29/hospital_records.txt";
+    public static final String FILE_PATH = "src/fundamentals/task_29/hospital_patient_reports.txt";
 
     public static void main(String[] args) {
 
@@ -23,14 +24,24 @@ public class HospitalManagementSystem {
         // Collect patient records
         Patient[] patients = collectPatientRecords(sc, numberOfPatients);
 
+
         // Display registered patients
         displayPatients(patients);
 
         // patient report generation
-        generatePatientReports(patients);
+        PatientReport[] patientReports = generatePatientReports(patients);
 
         // hospital records analytics
         System.out.println(hospitalRecordsAnalytics(patients));
+
+        // write records
+        writePatientReports(patientReports);
+
+        //read records
+        readPatientReports();
+
+        // total revenue from file
+        System.out.println("Total Revenue from file: " + calculateRevenueFromFile());
 
         sc.close();
     }
@@ -141,7 +152,7 @@ public class HospitalManagementSystem {
     }
 
     // Patient report generator
-    public static void generatePatientReports(Patient[] patients) {
+    public static PatientReport[] generatePatientReports(Patient[] patients) {
 
         PatientReport[] patientReports = new PatientReport[patients.length];
 
@@ -172,12 +183,14 @@ public class HospitalManagementSystem {
             System.out.println(patientReport.displayReport());
         }
 
+        return patientReports;
+
     }
 
     public static String hospitalRecordsAnalytics(Patient[] patients) {
         int totalPatients = patients.length;
 
-        if (patients.length == 0 || patients == null) {
+        if (patients == null || patients.length == 0) {
             return "No patient records available.";
         }
 
@@ -233,6 +246,57 @@ public class HospitalManagementSystem {
     public static void writePatientReports(PatientReport[] reports) {
         // Your implementation
 
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_PATH))) {
+            System.out.println("Writing Hospital Records...........!");
+            writer.newLine();
+
+            for (PatientReport patientReport : reports) {
+                writer.write(patientReport.displayReport());
+                writer.newLine();
+            }
+
+            System.out.println("File written successfully...........!");
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    public static void readPatientReports() {
+        // Your implementation
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
+
+            System.out.println("File Reading started..........!");
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            System.out.println("File Read Successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Error:" + e.getMessage());
+        }
+    }
+
+    public static double calculateRevenueFromFile() {
+        double totalRevenue = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
+            System.out.println("Processing data from file!");
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith("Total Charges: ")) {
+                    totalRevenue += Double.parseDouble(line.substring("Total Charges:".length()).trim());
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        return totalRevenue;
 
     }
 }

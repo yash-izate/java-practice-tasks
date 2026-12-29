@@ -1,0 +1,16 @@
+Writing Hospital Records...........!
+========== PATIENT MEDICAL REPORT ==========
+Report ID: 1000
+Patient ID: 1001
+Patient Name: yash
+Report Type: InPatient
+Total Charges: 3158.00
+============================================
+
+========== PATIENT MEDICAL REPORT ==========
+Report ID: 1001
+Patient ID: 1002
+Patient Name: sharwari
+Report Type: OutPatient
+Total Charges: 5640.00
+============================================
