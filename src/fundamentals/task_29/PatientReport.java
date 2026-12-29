@@ -1,16 +1,18 @@
 package fundamentals.task_29;
 
 public class PatientReport {
+
     private int reportId;
     private int patientId;
-    private String parientName;
+    private String patientName;
     private String reportType;
     private double totalCharges;
 
-    public PatientReport(int reportId, int patientId, String parientName, String reportType, double totalCharges) {
+    public PatientReport(int reportId, int patientId, String patientName, String reportType, double totalCharges) {
+
         setReportId(reportId);
         setPatientId(patientId);
-        setParientName(parientName);
+        setPatientName(patientName);
         setReportType(reportType);
         setTotalCharges(totalCharges);
     }
@@ -21,7 +23,7 @@ public class PatientReport {
 
     public void setReportId(int reportId) {
         if (reportId <= 0) {
-            throw new IllegalArgumentException("Enter valid report id!");
+            throw new IllegalArgumentException("Enter valid report ID!");
         }
         this.reportId = reportId;
     }
@@ -32,20 +34,20 @@ public class PatientReport {
 
     public void setPatientId(int patientId) {
         if (patientId <= 0) {
-            throw new IllegalArgumentException("Enter valid patient id!");
+            throw new IllegalArgumentException("Enter valid patient ID!");
         }
         this.patientId = patientId;
     }
 
-    public String getParientName() {
-        return parientName;
+    public String getPatientName() {
+        return patientName;
     }
 
-    public void setParientName(String parientName) {
-        if (parientName == null || parientName.isBlank()) {
+    public void setPatientName(String patientName) {
+        if (patientName == null || patientName.isBlank()) {
             throw new IllegalArgumentException("Enter valid patient name!");
         }
-        this.parientName = parientName;
+        this.patientName = patientName.trim();
     }
 
     public String getReportType() {
@@ -56,6 +58,13 @@ public class PatientReport {
         if (reportType == null || reportType.isBlank()) {
             throw new IllegalArgumentException("Enter valid report type!");
         }
+
+        reportType = reportType.trim();
+
+        if (!reportType.equalsIgnoreCase("InPatient") && !reportType.equalsIgnoreCase("OutPatient")) {
+            throw new IllegalArgumentException("Report type must be InPatient or OutPatient!");
+        }
+
         this.reportType = reportType;
     }
 
@@ -72,12 +81,13 @@ public class PatientReport {
 
     public String displayReport() {
         return """
-                ================ PATIENT MEDICAL REPORT ================
-                Report Id: %d
-                Patient Id: %d
+                ========== PATIENT MEDICAL REPORT ==========
+                Report ID: %d
+                Patient ID: %d
                 Patient Name: %s
                 Report Type: %s
                 Total Charges: %.2f
-                """.formatted(reportId, patientId, parientName, reportType, totalCharges);
+                ============================================
+                """.formatted(reportId, patientId, patientName, reportType, totalCharges);
     }
 }
