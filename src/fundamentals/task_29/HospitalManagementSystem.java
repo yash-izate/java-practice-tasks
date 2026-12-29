@@ -135,8 +135,6 @@ public class HospitalManagementSystem {
         }
     }
 
-    // patient report generator
-
     // Patient report generator
     public static void generatePatientReports(Patient[] patients) {
 
