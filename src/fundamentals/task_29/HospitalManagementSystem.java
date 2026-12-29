@@ -136,29 +136,41 @@ public class HospitalManagementSystem {
     }
 
     // patient report generator
+
+    // Patient report generator
     public static PatientReport[] generatePatientReports(Patient[] patients) {
 
         PatientReport[] patientReports = new PatientReport[patients.length];
-        ArrayList<Integer> reportIds = new ArrayList<>();
 
         for (int i = 0; i < patients.length; i++) {
+
+            if (patients[i] == null) {
+                throw new IllegalArgumentException("Patient record cannot be null!");
+            }
+
             int reportId = 1000 + i;
 
             String reportType;
+
             if (patients[i] instanceof InPatient) {
                 reportType = "InPatient";
-            } else {
+            } else if (patients[i] instanceof OutPatient) {
                 reportType = "OutPatient";
+            } else {
+                throw new IllegalArgumentException("Unsupported patient type!");
             }
 
-           patientReports[i] = new PatientReport(reportId, patients[i].getPatientId(),patients[i].getPatientName(), reportType, patients[i].calculateMedicalCharges());
-
+            patientReports[i] = new PatientReport(reportId, patients[i].getPatientId(), patients[i].getPatientName(),
+                    reportType, patients[i].calculateMedicalCharges());
         }
 
+        // Display generated reports
         for (PatientReport patientReport : patientReports) {
             System.out.println(patientReport.displayReport());
         }
+
         return patientReports;
     }
+
 
 }
