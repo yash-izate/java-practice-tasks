@@ -68,7 +68,6 @@ public abstract class Patient {
         if (gender == null || gender.isBlank()) {
             throw new IllegalArgumentException("Enter gender!");
         }
-
         gender = gender.trim();
 
         if (!gender.equalsIgnoreCase("Male") && !gender.equalsIgnoreCase("Female") && !gender.equalsIgnoreCase(
