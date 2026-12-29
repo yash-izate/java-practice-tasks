@@ -1,12 +1,15 @@
 package fundamentals.task_29;
 
 public class OutPatient extends Patient {
+
     private double consultationFee;
     private double medicineCharges;
 
     public OutPatient(int patientId, String patientName, int age, String gender, String contactNumber,
                       double consultationFee, double medicineCharges) {
+
         super(patientId, patientName, age, gender, contactNumber);
+
         setConsultationFee(consultationFee);
         setMedicineCharges(medicineCharges);
     }
@@ -28,7 +31,7 @@ public class OutPatient extends Patient {
 
     public void setMedicineCharges(double medicineCharges) {
         if (medicineCharges < 0 || !Double.isFinite(medicineCharges)) {
-            throw new IllegalArgumentException("Enter valid medical charges!");
+            throw new IllegalArgumentException("Enter valid medicine charges!");
         }
         this.medicineCharges = medicineCharges;
     }
