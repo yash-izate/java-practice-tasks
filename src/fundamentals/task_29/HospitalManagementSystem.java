@@ -5,6 +5,8 @@ import java.util.Scanner;
 
 public class HospitalManagementSystem {
 
+    public static final String  FILE_PATH = "src/task_29/hospital_records.txt";
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -26,6 +28,9 @@ public class HospitalManagementSystem {
 
         // patient report generation
         generatePatientReports(patients);
+
+        // hospital records analytics
+        System.out.println(hospitalRecordsAnalytics(patients));
 
         sc.close();
     }
@@ -169,4 +174,65 @@ public class HospitalManagementSystem {
 
     }
 
+    public static String hospitalRecordsAnalytics(Patient[] patients) {
+        int totalPatients = patients.length;
+
+        if (patients.length == 0 || patients == null) {
+            return "No patient records available.";
+        }
+
+        int countInPatients = 0;
+        int countOutPatients = 0;
+        double totalRevenue = 0;
+        double averagePatientCharges;
+        Patient highestBillPatient = patients[0];
+
+        for (int i = 0; i < totalPatients; i++) {
+
+            if (patients[i] == null) {
+                throw new IllegalArgumentException("Patient array contains an empty record.");
+            }
+
+            double currentPatientCharges = patients[i].calculateMedicalCharges();
+
+            // count patient types
+            if (patients[i] instanceof InPatient) {
+                countInPatients++;
+            } else if (patients[i] instanceof OutPatient) {
+                countOutPatients++;
+            }
+            // total revenue
+            totalRevenue += currentPatientCharges;
+
+            if (currentPatientCharges > highestBillPatient.calculateMedicalCharges()) {
+                highestBillPatient = patients[i];
+            }
+        }
+
+        averagePatientCharges = totalRevenue / totalPatients;
+
+        return """
+                ========== HOSPITAL BILLING ANALYTICS ==========
+                
+                Total Hospital Revenue : %.2f
+                Average Patient Charges: %.2f
+                
+                Highest Patient Bill:
+                Patient ID             : %d
+                Patient Name           : %s
+                Bill Amount            : %.2f
+                
+                Total InPatients       : %d
+                Total OutPatients      : %d
+                
+                """.formatted(totalRevenue, averagePatientCharges, highestBillPatient.getPatientId(),
+                highestBillPatient.getPatientName(), highestBillPatient.calculateMedicalCharges(), countInPatients,
+                countOutPatients);
+    }
+
+    public static void writePatientReports(PatientReport[] reports) {
+        // Your implementation
+
+
+    }
 }
