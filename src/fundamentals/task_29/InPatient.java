@@ -1,13 +1,16 @@
 package fundamentals.task_29;
 
 public class InPatient extends Patient {
+
     private int numberOfDays;
     private double roomChargesPerDay;
     private double medicalCharges;
 
     public InPatient(int patientId, String patientName, int age, String gender, String contactNumber,
                      int numberOfDays, double roomChargesPerDay, double medicalCharges) {
+
         super(patientId, patientName, age, gender, contactNumber);
+
         setNumberOfDays(numberOfDays);
         setRoomChargesPerDay(roomChargesPerDay);
         setMedicalCharges(medicalCharges);
@@ -53,11 +56,11 @@ public class InPatient extends Patient {
 
     @Override
     public String displayPatientInfo() {
-        return super.displayPatientInfo() + "\n" + """
+        return super.displayPatientInfo() + """
                 Number Of Days Patient Admitted: %d
                 Room Charges Per Day: %.2f
                 Medical Charges: %.2f
                 Total Bill: %.2f
-                """.formatted(numberOfDays, roomChargesPerDay, medicalCharges, this.calculateMedicalCharges());
+                """.formatted(numberOfDays, roomChargesPerDay, medicalCharges, calculateMedicalCharges());
     }
 }

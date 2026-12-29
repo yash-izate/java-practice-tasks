@@ -2,20 +2,16 @@ package fundamentals.task_29;
 
 public abstract class Patient {
 
-    // Instance variables
     private int patientId;
     private String patientName;
     private int age;
     private String gender;
     private String contactNumber;
 
-    // Static final constant
     private static final String HOSPITAL_NAME = "Tulio International Hospital";
 
-    // Static variable
     private static int patientCount;
 
-    // Parameterized constructor
     public Patient(int patientId, String patientName, int age, String gender, String contactNumber) {
 
         setPatientId(patientId);
@@ -68,6 +64,7 @@ public abstract class Patient {
         if (gender == null || gender.isBlank()) {
             throw new IllegalArgumentException("Enter gender!");
         }
+
         gender = gender.trim();
 
         if (!gender.equalsIgnoreCase("Male") && !gender.equalsIgnoreCase("Female") && !gender.equalsIgnoreCase(
@@ -104,10 +101,8 @@ public abstract class Patient {
         return HOSPITAL_NAME;
     }
 
-    // Abstract method
     public abstract double calculateMedicalCharges();
 
-    // Common patient information
     public String displayPatientInfo() {
         return """
                 Hospital Name: %s
