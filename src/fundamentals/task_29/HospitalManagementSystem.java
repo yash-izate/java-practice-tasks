@@ -281,19 +281,31 @@ public class HospitalManagementSystem {
     }
 
     public static double calculateRevenueFromFile() {
-        double totalRevenue = 0;
+        double totalRevenue = 0.0;
 
         try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
+
             System.out.println("Processing data from file!");
+
             String line;
+            String prefix = "Total Charges:";
 
             while ((line = reader.readLine()) != null) {
-                if (line.startsWith("Total Charges: ")) {
-                    totalRevenue += Double.parseDouble(line.substring("Total Charges:".length()).trim());
+
+                if (line.startsWith(prefix)) {
+                    try {
+                        double charges = Double.parseDouble(line.substring(prefix.length()).trim());
+
+                        totalRevenue += charges;
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid charge data found: " + line);
+                    }
                 }
             }
+
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println("Error reading file: " + e.getMessage());
         }
 
         return totalRevenue;
