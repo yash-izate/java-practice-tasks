@@ -291,7 +291,6 @@ public class HospitalManagementSystem {
             String prefix = "Total Charges:";
 
             while ((line = reader.readLine()) != null) {
-
                 if (line.startsWith(prefix)) {
                     try {
                         double charges = Double.parseDouble(line.substring(prefix.length()).trim());
@@ -303,11 +302,9 @@ public class HospitalManagementSystem {
                     }
                 }
             }
-
         } catch (IOException e) {
             System.out.println("Error reading file: " + e.getMessage());
         }
-
         return totalRevenue;
     }
 }
