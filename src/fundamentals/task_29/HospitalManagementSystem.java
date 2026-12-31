@@ -286,7 +286,6 @@ public class HospitalManagementSystem {
         try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
 
             System.out.println("Processing data from file!");
-
             String line;
             String prefix = "Total Charges:";
 
